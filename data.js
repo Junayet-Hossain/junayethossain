@@ -49,51 +49,24 @@ const SITE = {
 
   /* ---------- Research projects / publications ----------
      status: "published" | "presented" | "review" | "preparation"   */
-  research: [
+    research: [
     {
-      id: "eprime",
-      status: "published",
-      title: "24-Pulse Star Rectifier with Auxiliary Injection Circuits",
-      venue: "e-Prime – Advances in Electrical Engineering, Electronics and Energy, vol. 13, 2025",
-      authors: "<b>A. S. M. J. Hossain</b>, M. A. Malek, M. A. G. Khan",
-      metric: "7.711% THD",
-      summary: "Raises a 6-pulse star rectifier to 24-pulse operation using three auxiliary injection circuits and a tapped interphase reactor, with only two IGBTs.",
-      problem: "6-pulse rectifiers draw input current with THD above 30%, violating IEEE 519. Phase-shifting transformer solutions are bulky and costly.",
-      approach: "Three auxiliary injection circuits on an integrated tapped interphase reactor (ITIPR), with two IGBTs gated from a PLL-based control block. Tap ratios α and β were optimized for minimum THD.",
-      results: [ ["7.711%", "Input current THD"], ["6 → 24", "Pulse number"], ["2", "IGBTs only"], ["α 1.597, β 0.228", "Optimal tap ratios"] ],
+      id: "fault",
+      status: "preparation",
+      title: "Diode Fault Diagnosis in a 24-Pulse Rectifier with Deep Learning",
+      venue: "Manuscript in preparation",
+      authors: "<b>A. S. M. J. Hossain</b> et al.",
+      metric: "79% on hardware",
+      summary: "Four deep-learning classifiers identify diode open-circuit and phase faults in a passive 24-pulse rectifier. All reach 100% on unseen simulation setups; the best (Inception-ResNet) correctly classifies 79% of measured hardware cycles.",
+      problem: "Diode open-circuit faults distort the DC output and raise THD, and existing diagnosis methods do not carry over well to high-pulse rectifiers.",
+      approach: "A passive 24-pulse rig with a switch on each diode for fault injection; DC output captured cycle by cycle using a zero-crossing detector as the phase reference. CNN, CNN-BiLSTM, Inception-ResNet and a domain-adversarial network (DANN) were trained on simulation data plus a small set of hardware cycles and tested on held-out simulation setups and measured hardware data.",
+      results: [ ["100%", "Unseen simulation setups"], ["79%", "Hardware, 15 classes"], ["19", "Fault classes"], ["4", "Models compared"] ],
       images: [
-        { src: "assets/research/eprime-circuit.webp",     caption: "Proposed 24-pulse star rectifier with ITIPR" },
-        { src: "assets/research/eprime-thd-surface.webp", caption: "Input current THD vs tap ratios α, β (minimum 7.711%)" }
+        { src: "assets/research/fault-model-comparison.webp", caption: "Accuracy on measured hardware data for the four models" },
+        { src: "assets/research/fault-cm-hardware.webp",      caption: "Inception-ResNet confusion matrix on hardware data" },
+        { src: "assets/hardware/scope-fault-sync.webp",        caption: "Measured DC output with a diode fault and the phase-sync signal" }
       ],
-      doi: "10.1016/j.prime.2025.101086"
-    },
-    {
-      id: "jest",
-      status: "published",
-      title: "Passive Auxiliary Injection Circuits for Pulse Tripling",
-      venue: "Journal of Electronic Science and Technology, 2026, Art. no. 100360",
-      authors: "M. A. Malek, <b>A. S. M. J. Hossain</b>",
-      metric: "1.90% THD",
-      summary: "A family of passive auxiliary injection circuits that triple the pulse number of three parallel-connected rectifiers, giving 9-, 18- and 54-pulse operation.",
-      problem: "High-current applications need very low harmonic distortion, but multipulse solutions usually rely on complex phase-shifting transformers.",
-      approach: "New PAICs for three parallel-connected rectifiers, each stage tripling the pulse number, without phase-shifting transformers.",
-      results: [ ["1.90%", "THD at 54-pulse"], ["9/18/54", "Pulse configurations"], ["×3", "Pulse multiplication"] ],
-      images: [],   // TODO: add 9/18/54-pulse current or FFT figure
-      doi: "10.1016/j.jnlest.2026.100360"
-    },
-    {
-      id: "peeiacon",
-      status: "presented",
-      title: "ML-Assisted Position Parameter Optimization of a 30-Pulse Rectifier",
-      venue: "IEEE PEEIACON 2026, Dhaka, Bangladesh, Aug. 2026",
-      authors: "M. U. Mahedi, <b>A. S. M. J. Hossain</b>, M. A. Malek, M. A. G. Khan",
-      metric: "IEEE 2026",
-      summary: "A neural surrogate model replaces repeated Simulink runs when optimizing the winding position parameters of a Delta/Fork transformer-based 30-pulse star rectifier.",
-      problem: "Performance is sensitive to winding position parameters, and optimizing by repeated simulation is slow.",
-      approach: "A neural network trained on Simulink data predicts THD from the position parameters and is used inside the optimization loop.",
-      results: [],
-      images: [],   // TODO: surrogate vs simulation plot
-      doi: ""       // TODO: add when on IEEE Xplore
+      doi: ""
     },
     {
       id: "sixty",
@@ -110,23 +83,50 @@ const SITE = {
       doi: ""
     },
     {
-    id: "fault",
-    status: "preparation",
-    title: "Diode Fault Diagnosis in a 24-Pulse Rectifier with Deep Learning",
-    venue: "Manuscript in preparation",
-    authors: "<b>A. S. M. J. Hossain</b> et al.",
-    metric: "79% on hardware",
-    summary: "Four deep-learning classifiers identify diode open-circuit and phase faults in a passive 24-pulse rectifier. All reach 100% on unseen simulation setups; the best (Inception-ResNet) correctly classifies 79% of measured hardware cycles.",
-    problem: "Diode open-circuit faults distort the DC output and raise THD, and existing diagnosis methods do not carry over well to high-pulse rectifiers.",
-    approach: "A passive 24-pulse rig with a switch on each diode for fault injection; DC output captured cycle by cycle using a zero-crossing detector as the phase reference. CNN, CNN-BiLSTM, Inception-ResNet and a domain-adversarial network (DANN) were trained on simulation data plus a small set of hardware cycles and tested on held-out simulation setups and measured hardware data.",
-    results: [ ["100%", "Unseen simulation setups"], ["79%", "Hardware, 15 classes"], ["19", "Fault classes"], ["4", "Models compared"] ],
-    images: [
-      { src: "assets/research/fault-model-comparison.webp", caption: "Accuracy on measured hardware data for the four models" },
-      { src: "assets/research/fault-cm-hardware.webp",      caption: "Inception-ResNet confusion matrix on hardware data" },
-      { src: "assets/hardware/scope-fault-sync.webp",        caption: "Measured DC output with a diode fault and the phase-sync signal" }
-    ],
-    doi: ""
-}
+      id: "peeiacon",
+      status: "presented",
+      title: "ML-Assisted Position Parameter Optimization of a 30-Pulse Rectifier",
+      venue: "IEEE PEEIACON 2026, Dhaka, Bangladesh, Aug. 2026",
+      authors: "M. U. Mahedi, <b>A. S. M. J. Hossain</b>, M. A. Malek, M. A. G. Khan",
+      metric: "IEEE 2026",
+      summary: "A neural surrogate model replaces repeated Simulink runs when optimizing the winding position parameters of a Delta/Fork transformer-based 30-pulse star rectifier.",
+      problem: "Performance is sensitive to winding position parameters, and optimizing by repeated simulation is slow.",
+      approach: "A neural network trained on Simulink data predicts THD from the position parameters and is used inside the optimization loop.",
+      results: [],
+      images: [],   // TODO: surrogate vs simulation plot
+      doi: ""       // TODO: add when on IEEE Xplore
+    },
+    {
+      id: "jest",
+      status: "published",
+      title: "Passive Auxiliary Injection Circuits for Pulse Tripling",
+      venue: "Journal of Electronic Science and Technology, 2026, Art. no. 100360",
+      authors: "M. A. Malek, <b>A. S. M. J. Hossain</b>",
+      metric: "1.90% THD",
+      summary: "A family of passive auxiliary injection circuits that triple the pulse number of three parallel-connected rectifiers, giving 9-, 18- and 54-pulse operation.",
+      problem: "High-current applications need very low harmonic distortion, but multipulse solutions usually rely on complex phase-shifting transformers.",
+      approach: "New PAICs for three parallel-connected rectifiers, each stage tripling the pulse number, without phase-shifting transformers.",
+      results: [ ["1.90%", "THD at 54-pulse"], ["9/18/54", "Pulse configurations"], ["×3", "Pulse multiplication"] ],
+      images: [],   // TODO: add 9/18/54-pulse current or FFT figure
+      doi: "10.1016/j.jnlest.2026.100360"
+    },
+    {
+      id: "eprime",
+      status: "published",
+      title: "24-Pulse Star Rectifier with Auxiliary Injection Circuits",
+      venue: "e-Prime – Advances in Electrical Engineering, Electronics and Energy, vol. 13, 2025",
+      authors: "<b>A. S. M. J. Hossain</b>, M. A. Malek, M. A. G. Khan",
+      metric: "7.711% THD",
+      summary: "Raises a 6-pulse star rectifier to 24-pulse operation using three auxiliary injection circuits and a tapped interphase reactor, with only two IGBTs.",
+      problem: "6-pulse rectifiers draw input current with THD above 30%, violating IEEE 519. Phase-shifting transformer solutions are bulky and costly.",
+      approach: "Three auxiliary injection circuits on an integrated tapped interphase reactor (ITIPR), with two IGBTs gated from a PLL-based control block. Tap ratios α and β were optimized for minimum THD.",
+      results: [ ["7.711%", "Input current THD"], ["6 → 24", "Pulse number"], ["2", "IGBTs only"], ["α 1.597, β 0.228", "Optimal tap ratios"] ],
+      images: [
+        { src: "assets/research/eprime-circuit.webp",     caption: "Proposed 24-pulse star rectifier with ITIPR" },
+        { src: "assets/research/eprime-thd-surface.webp", caption: "Input current THD vs tap ratios α, β (minimum 7.711%)" }
+      ],
+      doi: "10.1016/j.prime.2025.101086"
+    }
   ],
 
   /* ---------- Hardware lab ---------- */
