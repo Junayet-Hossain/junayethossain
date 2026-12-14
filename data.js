@@ -10,7 +10,7 @@ const SITE = {
     shortName: "Junayet",
     role: "Lecturer, Electrical & Electronic Engineering",
     org: "East Delta University, Chattogram, Bangladesh",
-    hook: "I design low-harmonic rectifiers, build them on the bench, and teach machines to detect when they fail.",
+    hook: "Power electronics researcher working on multipulse rectifiers and current-injection techniques for low-harmonic AC–DC conversion, from topology analysis to hardware prototypes.",
     status: "Open to PhD positions · Fall 2027",   // set to "" to hide the badge
     photo: "assets/profile/hero-portrait.webp",
     avatar: "assets/profile/avatar.webp",
